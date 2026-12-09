@@ -8,5 +8,15 @@ resource "azurerm_api_management_workspace_api_version_set" "api_management_work
   description                 = each.value.description
   version_header_name         = each.value.version_header_name
   version_query_name          = each.value.version_query_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
