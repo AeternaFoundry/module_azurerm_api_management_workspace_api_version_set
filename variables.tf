@@ -54,7 +54,7 @@ EOT
         contains(["Header", "Query", "Segment"], v.versioning_scheme)
       )
     ])
-    error_message = "must be one of: Header, Query, Segment"
+    error_message = "must be one of: \"Header\", \"Query\", \"Segment\""
   }
   validation {
     condition = alltrue([
